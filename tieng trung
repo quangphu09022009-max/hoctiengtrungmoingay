@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tieng-trung-moi-ngay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                        hanzi: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-soft: #F1F5F9;
+            --text-main: #1E293B;
+            --text-sub: #475569;
+            --border-col: #E2E8F0;
+        }
+
+        html.dark {
+            --bg-page: #0F172A;
+            --bg-card: #1E293B;
+            --bg-soft: #283548;
+            --text-main: #F8FAFC;
+            --text-sub: #CBD5E1;
+            --border-col: #334155;
+        }
+
+        html,
+        body {
+            background-color: var(--bg-page) !important;
+            color: var(--text-main) !important;
+            scroll-behavior: smooth;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Tự động chuyển màu cho các thẻ khi bật Dark Mode */
+        html.dark .bg-white,
+        html.dark .bg-white\/95 {
+            background-color: var(--bg-card) !important;
+        }
+
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-50\/50,
+        html.dark .bg-slate-100 {
+            background-color: var(--bg-soft) !important;
+        }
+
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 {
+            color: var(--text-main) !important;
+        }
+
+        html.dark .text-slate-700,
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 {
+            color: var(--text-sub) !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-slate-200\/80 {
+            border-color: var(--border-col) !important;
+        }
+
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #0F172A !important;
+            color: #F8FAFC !important;
+            border-color: #475569 !important;
+        }
+
+        html.dark .from-white {
+            --tw-gradient-from: #1E293B !important;
+        }
+
+        html.dark .via-rose-50\/40 {
+            --tw-gradient-via: #1E293B !important;
+        }
+
+        html.dark .to-slate-50 {
+            --tw-gradient-to: #0F172A !important;
+        }
+
+        html.dark .from-slate-50 {
+            --tw-gradient-from: #283548 !important;
+        }
+
+        html.dark .to-white {
+            --tw-gradient-to: #1E293B !important;
+        }
+
+        .hanzi {
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* Màu phân biệt 4 thanh điệu */
+        .tone-1 {
+            color: #E11D48;
+        }
+
+        .tone-2 {
+            color: #D97706;
+        }
+
+        .tone-3 {
+            color: #059669;
+        }
+
+        .tone-4 {
+            color: #2563EB;
+        }
+
+        .tone-0 {
+            color: #64748B;
+        }
+
+        html.dark .tone-1 {
+            color: #FB7185;
+        }
+
+        html.dark .tone-2 {
+            color: #FBBF24;
+        }
+
+        html.dark .tone-3 {
+            color: #34D399;
+        }
+
+        html.dark .tone-4 {
+            color: #60A5FA;
+        }
+
+        /* Bảng tập viết Điền Tự Cách */
+        .tianzige {
+            background-image:
+                linear-gradient(to right, transparent 49.5%, rgba(225, 29, 72, 0.28) 49.5%, rgba(225, 29, 72, 0.28) 50.5%, transparent 50.5%),
+                linear-gradient(to bottom, transparent 49.5%, rgba(225, 29, 72, 0.28) 49.5%, rgba(225, 29, 72, 0.28) 50.5%, transparent 50.5%),
+                linear-gradient(45deg, transparent 49.6%, rgba(225, 29, 72, 0.14) 49.6%, rgba(225, 29, 72, 0.14) 50.4%, transparent 50.4%),
+                linear-gradient(-45deg, transparent 49.6%, rgba(225, 29, 72, 0.14) 49.6%, rgba(225, 29, 72, 0.14) 50.4%, transparent 50.4%);
+            touch-action: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-soft);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-rose-100 selection:text-rose-700">
+
+    <!-- TOAST -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center text-white font-hanzi text-xl font-bold shadow-sm">
+                    中
+                </div>
+                <div>
+                    <span class="font-extrabold text-sm sm:text-lg tracking-tight text-slate-900">Tiếng Trung <span
+                            class="text-rose-600">Quang Phú</span></span>
+                    <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">HSK 1–6 Toàn diện · AI
+                        1-1 · Bảo mật 2FA</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+                <a href="#roadmap" class="hover:text-rose-600 transition">HSK 1–6</a>
+                <a href="#workspace" class="hover:text-rose-600 transition">Học & Tập viết</a>
+                <a href="#ai-tutor-panel" class="hover:text-rose-600 transition flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Gia sư AI
+                </a>
+                <a href="#student-hub" class="hover:text-rose-600 transition">Báo cáo & Đánh giá</a>
+                <button onclick="openSecurityModal('security')" class="hover:text-teal-600 transition text-teal-600">🛡️
+                    Bảo mật 2FA</button>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <!-- Nút chỉnh Sáng / Tối -->
+                <button id="theme-toggle-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối"
+                    class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition flex items-center gap-1">
+                    🌙 <span class="hidden sm:inline">Tối</span>
+                </button>
+                <div id="header-auth-area" class="flex items-center gap-2"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="bg-gradient-to-b from-white via-rose-50/40 to-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-12">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div
+                        class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                        ✨ Tiếng Trung Quang Phú · Đầy đủ HSK 1–6 · Cập nhật bài tập mỗi ngày
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        Học Tiếng Trung bài bản cùng <span class="text-rose-600">Gia Sư AI 1-1</span>
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Tích hợp đầy đủ Từ vựng theo cấp bậc, Ngữ pháp chi tiết, Bảng tập viết chữ Hán tương tác, Bài
+                        tập cập nhật hàng ngày, Gia sư AI thông minh và Báo cáo kết quả học viên.
+                    </p>
+
+                    <!-- Thanh tra cứu nhanh -->
+                    <div class="relative max-w-xl">
+                        <div
+                            class="flex items-center bg-white border-2 border-slate-200 focus-within:border-rose-500 rounded-2xl p-1.5 shadow-sm transition">
+                            <span class="pl-3 pr-2 text-slate-400">🔍</span>
+                            <input id="quick-search-input" type="text" oninput="handleQuickSearch(this.value)"
+                                placeholder="Tra từ điển HSK 1–6 (VD: 你好, xie, hiệu suất, 坚持...)"
+                                class="w-full py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent" />
+                            <button
+                                onclick="document.getElementById('quick-search-input').value=''; handleQuickSearch('');"
+                                class="px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-rose-600">Xóa</button>
+                        </div>
+                        <div id="quick-search-results"
+                            class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 max-h-72 overflow-y-auto divide-y divide-slate-100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Kho bài học HSK 1–6</div>
+                        <div class="text-2xl font-extrabold text-slate-900 mt-1" id="stat-total-vocab">41+ Từ lõi</div>
+                        <p class="text-xs text-slate-500 mt-0.5">18 Ngữ pháp · 19 Chữ tập viết</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Chuỗi luyện tập ngày</div>
+                        <div class="text-2xl font-extrabold text-amber-500 mt-1" id="stat-streak">🔥 0 ngày</div>
+                        <p class="text-xs text-slate-500 mt-0.5" id="stat-today-date">Cập nhật mỗi ngày</p>
+                    </div>
+                    <div class="col-span-2 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">4 Thanh điệu
+                                Pinyin</span>
+                            <span
+                                class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">Chuẩn
+                                Phổ Thông</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center text-xs font-bold">
+                            <div class="p-2 rounded-xl bg-rose-500/10 tone-1">1. Ngang (mā)</div>
+                            <div class="p-2 rounded-xl bg-amber-500/10 tone-2">2. Sắc (má)</div>
+                            <div class="p-2 rounded-xl bg-emerald-500/10 tone-3">3. Hỏi (mǎ)</div>
+                            <div class="p-2 rounded-xl bg-blue-500/10 tone-4">4. Nặng (mà)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHÂN CẤP BẬC HỌC HSK 1 - HSK 6 -->
+    <section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Lộ trình chuẩn quốc tế</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Phân cấp bậc học Tiếng Trung (HSK 1
+                    – HSK 6)</h2>
+            </div>
+            <div
+                class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-bold self-start">
+                <button onclick="filterLevels('all')" id="filter-all"
+                    class="px-3.5 py-2 rounded-lg bg-rose-600 text-white transition">Tất cả</button>
+                <button onclick="filterLevels('beginner')" id="filter-beginner"
+                    class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Sơ cấp (1-2)</button>
+                <button onclick="filterLevels('intermediate')" id="filter-intermediate"
+                    class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Trung cấp
+                    (3-4)</button>
+                <button onclick="filterLevels('advanced')" id="filter-advanced"
+                    class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Cao cấp (5-6)</button>
+            </div>
+        </div>
+        <div id="hsk-cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- KHU VỰC HỌC TẬP CHI TIẾT + GIA SƯ AI -->
+    <section id="workspace" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+            <!-- CỘT TRÁI (7/12): BÀI HỌC, TẬP VIẾT & BÀI TẬP HÀNG NGÀY -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 bg-gradient-to-r from-slate-50 to-white border-b border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="active-level-badge"
+                                    class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold">HSK
+                                    1</span>
+                                <span id="active-tier-badge"
+                                    class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Sơ
+                                    cấp</span>
+                            </div>
+                            <h3 id="active-lesson-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                            </h3>
+                            <p id="active-lesson-desc" class="text-sm text-slate-600 mt-1"></p>
+                        </div>
+                        <label
+                            class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
+                            <input type="checkbox" id="toggle-pinyin" checked onchange="renderLessonContent()"
+                                class="accent-rose-600 w-4 h-4" />
+                            Hiện Pinyin
+                        </label>
+                    </div>
+
+                    <!-- 5 Tabs học tập -->
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <button onclick="switchLessonTab('vocab')" id="tab-btn-vocab"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white transition">📖
+                            Từ vựng</button>
+                        <button onclick="switchLessonTab('grammar')" id="tab-btn-grammar"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">📐
+                            Ngữ pháp</button>
+                        <button onclick="switchLessonTab('writing')" id="tab-btn-writing"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">✍️
+                            Tập viết</button>
+                        <button onclick="switchLessonTab('quiz')" id="tab-btn-quiz"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">✅
+                            Bài tập cấp độ</button>
+                        <button onclick="switchLessonTab('daily')" id="tab-btn-daily"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-800 transition">🔥
+                            Đề hôm nay</button>
+                    </div>
+                </div>
+
+                <div id="lesson-tab-content" class="p-5 sm:p-6 min-h-[500px]"></div>
+            </div>
+
+            <!-- CỘT PHẢI (5/12): GIA SƯ AI -->
+            <div id="ai-tutor-panel"
+                class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-20"
+                style="height: 700px;">
+                <div
+                    class="p-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white text-teal-700 flex items-center justify-center font-extrabold text-lg shadow-sm">
+                            老</div>
+                        <div>
+                            <div class="font-bold text-sm sm:text-base flex items-center gap-1.5">
+                                Cô Tiểu Hoa (Gia sư AI)
+                                <span class="w-2 h-2 rounded-full bg-lime-300"></span>
+                            </div>
+                            <div id="ai-mode-status" class="text-[11px] text-teal-50">Chế độ: Gia sư AI thông minh (Hoạt
+                                động ngay)</div>
+                        </div>
+                    </div>
+                    <button onclick="openGeminiKeyModal()"
+                        class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">🔑
+                        Gemini Key</button>
+                </div>
+
+                <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5">
+                    <button onclick="sendQuickAI('Giải thích bộ thủ và cách nhớ chữ 坚持')"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-500 text-[11px] font-semibold text-slate-700">🧩
+                        Chiết tự 坚持</button>
+                    <button onclick="sendQuickAI('Luyện hội thoại giao tiếp tình huống gọi món ăn')"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-500 text-[11px] font-semibold text-slate-700">💬
+                        Hội thoại</button>
+                    <button onclick="sendQuickAI('Phân tích ngữ pháp câu: 我每天把作业做完。')"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-500 text-[11px] font-semibold text-slate-700">✏️
+                        Phân tích câu</button>
+                    <button onclick="sendQuickAI('Cho tôi 3 từ vựng quan trọng của cấp độ hiện tại')"
+                        class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-500 text-[11px] font-semibold text-slate-700">📚
+                        Gợi ý từ vựng</button>
+                </div>
+
+                <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50"></div>
+
+                <form onsubmit="handleSendAI(event)"
+                    class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                    <input id="ai-chat-input" type="text" placeholder="Nhập chữ Hán, Pinyin hoặc câu hỏi bất kỳ..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-teal-500 text-sm text-slate-800 focus:outline-none" />
+                    <button type="submit" id="ai-send-btn"
+                        class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition shrink-0">Gửi</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC: GỬI THÔNG TIN HỌC VIÊN & PHẢN HỒI ĐÁNH GIÁ -->
+    <section id="student-hub" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+            <!-- GỬI THÔNG TIN HỌC VIÊN VỀ TRUNG TÂM / GIÁO VIÊN -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-teal-600">Đồng bộ & Báo cáo kết quả</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 mt-1">📩 Gửi thông tin học viên về Trung tâm
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1">Tự động đính kèm tiến độ HSK, điểm bài tập và chuỗi ngày
+                            học gửi về Giáo viên/Admin.</p>
+                    </div>
+                    <button onclick="exportReportsCSV()"
+                        class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">⬇️
+                        Xuất CSV</button>
+                </div>
+
+                <form onsubmit="submitStudentReport(event)" class="space-y-3">
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-bold text-slate-700">Họ tên học viên *</label>
+                            <input id="rep-name" type="text" required
+                                class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                                placeholder="Nguyễn Văn A" />
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-700">Số điện thoại / Zalo *</label>
+                            <input id="rep-phone" type="tel" required
+                                class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                                placeholder="0987654321" />
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-bold text-slate-700">Email học viên</label>
+                            <input id="rep-email" type="email"
+                                class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                                placeholder="hocvien@gmail.com" />
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-700">Mục tiêu HSK</label>
+                            <select id="rep-target"
+                                class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                                <option value="HSK 1">HSK 1 (Sơ cấp)</option>
+                                <option value="HSK 2">HSK 2 (Sơ cấp)</option>
+                                <option value="HSK 3">HSK 3 (Trung cấp)</option>
+                                <option value="HSK 4" selected>HSK 4 (Trung cấp)</option>
+                                <option value="HSK 5">HSK 5 (Cao cấp)</option>
+                                <option value="HSK 6">HSK 6 (Cao cấp)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-slate-700">Ghi chú / Lịch học mong muốn gửi giáo
+                            viên</label>
+                        <textarea id="rep-note" rows="2"
+                            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                            placeholder="VD: Em muốn cô Quang Phú kiểm tra giúp phát âm thanh 3 và bài tập HSK 2..."></textarea>
+                    </div>
+
+                    <!-- Cấu hình nơi nhận (Email & Webhook tùy chọn) -->
+                    <details class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        <summary class="font-bold text-slate-700 cursor-pointer">⚙️ Cấu hình địa chỉ nhận của Giáo viên
+                            / Webhook (tùy chọn)</summary>
+                        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+                            <div>
+                                <label class="font-semibold text-slate-600">Email nhận báo cáo</label>
+                                <input id="admin-email-target" type="email" value="quangphu.center@gmail.com"
+                                    class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                            </div>
+                            <div>
+                                <label class="font-semibold text-slate-600">Webhook / Google Sheet URL</label>
+                                <input id="admin-webhook-url" type="url" placeholder="https://formspree.io/f/..."
+                                    class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button type="submit"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">
+                            📤 Gửi thông tin & Tiến độ học
+                        </button>
+                        <button type="button" onclick="sendViaEmailApp()"
+                            class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition">
+                            ✉️ Mở app Email gửi
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Bảng lịch sử hồ sơ đã gửi -->
+                <div class="pt-3 border-t border-slate-200">
+                    <div class="text-xs font-extrabold text-slate-700 mb-2">📋 Danh sách thông tin học viên đã ghi nhận
+                        (<span id="reports-count">0</span>)</div>
+                    <div id="submitted-reports-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- PHẢN HỒI & ĐÁNH GIÁ -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-amber-600">Cộng đồng học viên</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 mt-1">⭐ Phản hồi & Đánh giá trang web</h3>
+                    </div>
+                    <div class="text-right bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl">
+                        <div class="text-lg font-extrabold text-amber-600" id="avg-rating-score">4.9 ★</div>
+                        <div class="text-[10px] font-bold text-slate-600" id="total-reviews-count">3 đánh giá</div>
+                    </div>
+                </div>
+
+                <form onsubmit="submitReview(event)"
+                    class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-700">Chấm điểm trải nghiệm của bạn:</span>
+                        <div id="star-rating-picker"
+                            class="flex items-center gap-1 text-2xl cursor-pointer select-none">
+                            <button type="button" onclick="setRating(1)" class="text-amber-400">★</button>
+                            <button type="button" onclick="setRating(2)" class="text-amber-400">★</button>
+                            <button type="button" onclick="setRating(3)" class="text-amber-400">★</button>
+                            <button type="button" onclick="setRating(4)" class="text-amber-400">★</button>
+                            <button type="button" onclick="setRating(5)" class="text-amber-400">★</button>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                        <input id="rev-name" type="text" required placeholder="Tên của bạn (VD: Minh Anh)"
+                            class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+                        <select id="rev-category" class="px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                            <option value="Nội dung HSK & Từ vựng">Nội dung HSK & Từ vựng</option>
+                            <option value="Gia sư AI 1-1">Gia sư AI 1-1</option>
+                            <option value="Bảng tập viết chữ Hán">Bảng tập viết chữ Hán</option>
+                            <option value="Giao diện & Bảo mật 2FA">Giao diện & Bảo mật 2FA</option>
+                        </select>
+                    </div>
+                    <textarea id="rev-comment" rows="2" required
+                        placeholder="Chia sẻ cảm nhận hoặc góp ý để Tiếng Trung Quang Phú cải thiện tốt hơn..." class="w-full px-3 py-2 rounded-xl border border-s
